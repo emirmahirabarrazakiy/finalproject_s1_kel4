@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import '../../models/destination.dart';
 import '../../data/dummy_data.dart';
 import '../../widgets/destination_card.dart';
-import '../../utils/app_theme.dart';
 import '../../utils/responsive.dart';
 import 'destination_detail_page.dart';
 
