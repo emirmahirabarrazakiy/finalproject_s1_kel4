@@ -43,10 +43,12 @@ class _TripDetailPageState extends State<TripDetailPage> {
   List<TripItem> get _dayItems {
     final targetDate = _trip.startDate.add(Duration(days: _selectedDayIndex));
     return _trip.items
-        .where((item) =>
-            item.date.year == targetDate.year &&
-            item.date.month == targetDate.month &&
-            item.date.day == targetDate.day)
+        .where(
+          (item) =>
+              item.date.year == targetDate.year &&
+              item.date.month == targetDate.month &&
+              item.date.day == targetDate.day,
+        )
         .toList()
       ..sort((a, b) => a.time.compareTo(b.time));
   }
@@ -89,19 +91,13 @@ class _TripDetailPageState extends State<TripDetailPage> {
       body: CustomScrollView(
         slivers: [
           // ===== TRIP HEADER =====
-          SliverToBoxAdapter(
-            child: _buildTripHeader(responsive),
-          ),
+          SliverToBoxAdapter(child: _buildTripHeader(responsive)),
 
           // ===== DAY SELECTOR =====
-          SliverToBoxAdapter(
-            child: _buildDaySelector(responsive),
-          ),
+          SliverToBoxAdapter(child: _buildDaySelector(responsive)),
 
           // ===== ITINERARY LIST =====
-          SliverToBoxAdapter(
-            child: _buildItineraryList(responsive),
-          ),
+          SliverToBoxAdapter(child: _buildItineraryList(responsive)),
 
           // ===== BUDGET SUMMARY =====
           SliverToBoxAdapter(
@@ -169,7 +165,8 @@ class _TripDetailPageState extends State<TripDetailPage> {
 
     final now = DateTime.now();
     final isUpcoming = _trip.startDate.isAfter(now);
-    final isOngoing = _trip.startDate.isBefore(now) && _trip.endDate.isAfter(now);
+    final isOngoing =
+        _trip.startDate.isBefore(now) && _trip.endDate.isAfter(now);
 
     Color statusColor;
     String statusText;
@@ -204,7 +201,10 @@ class _TripDetailPageState extends State<TripDetailPage> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: statusColor,
                   borderRadius: BorderRadius.circular(20),
@@ -244,7 +244,11 @@ class _TripDetailPageState extends State<TripDetailPage> {
                   value: '${_trip.items.length}',
                 ),
               ),
-              Container(width: 1, height: 40, color: colorScheme.onPrimaryContainer.withValues(alpha: 0.2)),
+              Container(
+                width: 1,
+                height: 40,
+                color: colorScheme.onPrimaryContainer.withValues(alpha: 0.2),
+              ),
               Expanded(
                 child: _buildHeaderStat(
                   icon: Icons.attach_money_outlined,
@@ -252,12 +256,17 @@ class _TripDetailPageState extends State<TripDetailPage> {
                   value: formatRupiah(_trip.totalBudget),
                 ),
               ),
-              Container(width: 1, height: 40, color: colorScheme.onPrimaryContainer.withValues(alpha: 0.2)),
+              Container(
+                width: 1,
+                height: 40,
+                color: colorScheme.onPrimaryContainer.withValues(alpha: 0.2),
+              ),
               Expanded(
                 child: _buildHeaderStat(
                   icon: Icons.date_range_outlined,
                   label: 'Periode',
-                  value: '${formatDateIndonesia(_trip.startDate)} - ${formatDateIndonesia(_trip.endDate)}',
+                  value:
+                      '${formatDateIndonesia(_trip.startDate)} - ${formatDateIndonesia(_trip.endDate)}',
                 ),
               ),
             ],
@@ -281,7 +290,9 @@ class _TripDetailPageState extends State<TripDetailPage> {
         const SizedBox(height: 4),
         Text(
           label,
-          style: textTheme.labelSmall?.copyWith(color: colorScheme.onPrimaryContainer.withValues(alpha: 0.7)),
+          style: textTheme.labelSmall?.copyWith(
+            color: colorScheme.onPrimaryContainer.withValues(alpha: 0.7),
+          ),
         ),
         Text(
           value,
@@ -323,10 +334,14 @@ class _TripDetailPageState extends State<TripDetailPage> {
               margin: const EdgeInsets.only(right: 12),
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: isSelected ? colorScheme.primary : colorScheme.surfaceContainerHighest,
+                color: isSelected
+                    ? colorScheme.primary
+                    : colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: isSelected ? colorScheme.primary : colorScheme.outlineVariant,
+                  color: isSelected
+                      ? colorScheme.primary
+                      : colorScheme.outlineVariant,
                 ),
                 boxShadow: isSelected
                     ? [
@@ -345,7 +360,9 @@ class _TripDetailPageState extends State<TripDetailPage> {
                     _getDayName(date.weekday),
                     style: textTheme.labelMedium?.copyWith(
                       fontSize: dayFontSize * 0.75,
-                      color: isSelected ? colorScheme.onPrimary : colorScheme.onSurfaceVariant,
+                      color: isSelected
+                          ? colorScheme.onPrimary
+                          : colorScheme.onSurfaceVariant,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -355,7 +372,9 @@ class _TripDetailPageState extends State<TripDetailPage> {
                     style: textTheme.titleLarge?.copyWith(
                       fontSize: dayNumberSize,
                       fontWeight: FontWeight.w800,
-                      color: isSelected ? colorScheme.onPrimary : colorScheme.onSurface,
+                      color: isSelected
+                          ? colorScheme.onPrimary
+                          : colorScheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -363,7 +382,9 @@ class _TripDetailPageState extends State<TripDetailPage> {
                     _getMonthName(date.month),
                     style: textTheme.labelSmall?.copyWith(
                       fontSize: dayFontSize * 0.75,
-                      color: isSelected ? colorScheme.onPrimary.withValues(alpha: 0.8) : colorScheme.onSurfaceVariant,
+                      color: isSelected
+                          ? colorScheme.onPrimary.withValues(alpha: 0.8)
+                          : colorScheme.onSurfaceVariant,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -374,8 +395,8 @@ class _TripDetailPageState extends State<TripDetailPage> {
                       color: dayItems.isEmpty
                           ? colorScheme.onSurfaceVariant.withValues(alpha: 0.3)
                           : isSelected
-                              ? colorScheme.onPrimary
-                              : colorScheme.primary,
+                          ? colorScheme.onPrimary
+                          : colorScheme.primary,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -395,18 +416,32 @@ class _TripDetailPageState extends State<TripDetailPage> {
 
   String _getMonthName(int month) {
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-      'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'Mei',
+      'Jun',
+      'Jul',
+      'Agu',
+      'Sep',
+      'Okt',
+      'Nov',
+      'Des',
     ];
     return months[month - 1];
   }
 
   List<TripItem> _getItemsForDay(int dayIndex) {
     final targetDate = _trip.startDate.add(Duration(days: dayIndex));
-    return _trip.items.where((item) =>
-        item.date.year == targetDate.year &&
-        item.date.month == targetDate.month &&
-        item.date.day == targetDate.day).toList();
+    return _trip.items
+        .where(
+          (item) =>
+              item.date.year == targetDate.year &&
+              item.date.month == targetDate.month &&
+              item.date.day == targetDate.day,
+        )
+        .toList();
   }
 
   // ===== ITINERARY LIST =====
@@ -424,7 +459,9 @@ class _TripDetailPageState extends State<TripDetailPage> {
             Container(
               padding: const EdgeInsets.all(32),
               decoration: BoxDecoration(
-                color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+                color: colorScheme.surfaceContainerHighest.withValues(
+                  alpha: 0.5,
+                ),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Column(
@@ -437,12 +474,16 @@ class _TripDetailPageState extends State<TripDetailPage> {
                   const SizedBox(height: 12),
                   Text(
                     'Belum ada aktivitas di hari ini',
-                    style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                    style: textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     'Tambah itinerary untuk ${formatDateIndonesia(targetDate)}',
-                    style: textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant),
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
                   ),
                   const SizedBox(height: 16),
                   FilledButton.icon(
@@ -459,7 +500,12 @@ class _TripDetailPageState extends State<TripDetailPage> {
     }
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(responsive.pagePadding, 0, responsive.pagePadding, 16),
+      padding: EdgeInsets.fromLTRB(
+        responsive.pagePadding,
+        0,
+        responsive.pagePadding,
+        16,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -488,7 +534,9 @@ class _TripDetailPageState extends State<TripDetailPage> {
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: colorScheme.outlineVariant.withValues(alpha: 0.5)),
+        border: Border.all(
+          color: colorScheme.outlineVariant.withValues(alpha: 0.5),
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -523,7 +571,10 @@ class _TripDetailPageState extends State<TripDetailPage> {
                   children: [
                     // Time
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 2,
+                      ),
                       decoration: BoxDecoration(
                         color: item.type.color.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(8),
@@ -539,7 +590,10 @@ class _TripDetailPageState extends State<TripDetailPage> {
                     const SizedBox(width: 8),
                     // Type badge
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 2,
+                      ),
                       decoration: BoxDecoration(
                         color: item.type.color.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(8),
@@ -547,7 +601,11 @@ class _TripDetailPageState extends State<TripDetailPage> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(item.type.icon, size: 12, color: item.type.color),
+                          Icon(
+                            item.type.icon,
+                            size: 12,
+                            color: item.type.color,
+                          ),
                           const SizedBox(width: 4),
                           Text(
                             item.type.label,
@@ -564,24 +622,34 @@ class _TripDetailPageState extends State<TripDetailPage> {
                 const SizedBox(height: 8),
                 Text(
                   item.title,
-                  style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 if (item.description.isNotEmpty) ...[
                   const SizedBox(height: 4),
                   Text(
                     item.description,
-                    style: textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant),
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
                   ),
                 ],
                 if (item.location.isNotEmpty) ...[
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      Icon(Icons.location_on_outlined, size: 14, color: colorScheme.onSurfaceVariant),
+                      Icon(
+                        Icons.location_on_outlined,
+                        size: 14,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         item.location,
-                        style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ],
                   ),
@@ -652,7 +720,9 @@ class _TripDetailPageState extends State<TripDetailPage> {
                 children: [
                   Text(
                     'Packing List',
-                    style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                    style: textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   TextButton(
                     onPressed: _navigateToPackingList,
@@ -669,7 +739,10 @@ class _TripDetailPageState extends State<TripDetailPage> {
                 valueColor: AlwaysStoppedAnimation<Color>(colorScheme.primary),
               ),
               const SizedBox(height: 8),
-              Text('$checked dari $total item siap', style: textTheme.bodySmall),
+              Text(
+                '$checked dari $total item siap',
+                style: textTheme.bodySmall,
+              ),
               const SizedBox(height: 12),
               Wrap(
                 spacing: 8,
@@ -678,7 +751,10 @@ class _TripDetailPageState extends State<TripDetailPage> {
                   final catColor = PackingCategory.getColor(item.category);
                   final catIcon = PackingCategory.getIcon(item.category);
                   return Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
                     decoration: BoxDecoration(
                       color: item.isChecked
                           ? catColor.withValues(alpha: 0.15)
@@ -693,13 +769,23 @@ class _TripDetailPageState extends State<TripDetailPage> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(catIcon, size: 16, color: item.isChecked ? catColor : colorScheme.onSurfaceVariant),
+                        Icon(
+                          catIcon,
+                          size: 16,
+                          color: item.isChecked
+                              ? catColor
+                              : colorScheme.onSurfaceVariant,
+                        ),
                         const SizedBox(width: 6),
                         Text(
                           item.name,
                           style: textTheme.bodySmall?.copyWith(
-                            decoration: item.isChecked ? TextDecoration.lineThrough : null,
-                            color: item.isChecked ? colorScheme.onSurfaceVariant : colorScheme.onSurface,
+                            decoration: item.isChecked
+                                ? TextDecoration.lineThrough
+                                : null,
+                            color: item.isChecked
+                                ? colorScheme.onSurfaceVariant
+                                : colorScheme.onSurface,
                           ),
                         ),
                       ],
@@ -712,7 +798,9 @@ class _TripDetailPageState extends State<TripDetailPage> {
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
                     '+ ${items.length - 3} item lagi...',
-                    style: textTheme.bodySmall?.copyWith(color: colorScheme.primary),
+                    style: textTheme.bodySmall?.copyWith(
+                      color: colorScheme.primary,
+                    ),
                   ),
                 ),
             ],
@@ -776,7 +864,9 @@ class _TripDetailPageState extends State<TripDetailPage> {
               destination: _trip.destination,
               startDate: _trip.startDate,
               endDate: _trip.endDate,
-              items: _trip.items.map((i) => i.id == item.id ? updatedItem : i).toList(),
+              items: _trip.items
+                  .map((i) => i.id == item.id ? updatedItem : i)
+                  .toList(),
               budgetItems: _trip.budgetItems,
             );
           });
@@ -793,7 +883,10 @@ class _TripDetailPageState extends State<TripDetailPage> {
         title: const Text('Hapus Aktivitas'),
         content: Text('Hapus "${item.title}" dari itinerary?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Batal')),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Batal'),
+          ),
           FilledButton(
             onPressed: () {
               setState(() {
@@ -810,7 +903,9 @@ class _TripDetailPageState extends State<TripDetailPage> {
               widget.onUpdate(_trip);
               Navigator.pop(context);
             },
-            style: FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+            ),
             child: const Text('Hapus'),
           ),
         ],
@@ -842,10 +937,8 @@ class _TripDetailPageState extends State<TripDetailPage> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => PackingListPage(
-          tripId: _trip.id,
-          tripTitle: _trip.title,
-        ),
+        builder: (context) =>
+            PackingListPage(tripId: _trip.id, tripTitle: _trip.title),
       ),
     );
   }
@@ -864,7 +957,8 @@ class _ItineraryFormBottomSheet extends StatefulWidget {
   });
 
   @override
-  State<_ItineraryFormBottomSheet> createState() => _ItineraryFormBottomSheetState();
+  State<_ItineraryFormBottomSheet> createState() =>
+      _ItineraryFormBottomSheetState();
 }
 
 class _ItineraryFormBottomSheetState extends State<_ItineraryFormBottomSheet> {
@@ -881,7 +975,9 @@ class _ItineraryFormBottomSheetState extends State<_ItineraryFormBottomSheet> {
     super.initState();
     final item = widget.initialItem;
     _titleController = TextEditingController(text: item?.title ?? '');
-    _descriptionController = TextEditingController(text: item?.description ?? '');
+    _descriptionController = TextEditingController(
+      text: item?.description ?? '',
+    );
     _locationController = TextEditingController(text: item?.location ?? '');
     _timeController = TextEditingController(text: item?.time ?? '08:00');
     _selectedType = item?.type ?? TripItemType.activity;
@@ -907,7 +1003,8 @@ class _ItineraryFormBottomSheetState extends State<_ItineraryFormBottomSheet> {
     );
     if (picked != null) {
       setState(() {
-        _timeController.text = '${picked.hour.toString().padLeft(2, '0')}:${picked.minute.toString().padLeft(2, '0')}';
+        _timeController.text =
+            '${picked.hour.toString().padLeft(2, '0')}:${picked.minute.toString().padLeft(2, '0')}';
       });
     }
   }
@@ -916,7 +1013,9 @@ class _ItineraryFormBottomSheetState extends State<_ItineraryFormBottomSheet> {
     if (!_formKey.currentState!.validate()) return;
 
     final item = TripItem(
-      id: widget.initialItem?.id ?? 'ti_${DateTime.now().millisecondsSinceEpoch}',
+      id:
+          widget.initialItem?.id ??
+          'ti_${DateTime.now().millisecondsSinceEpoch}',
       title: _titleController.text.trim(),
       description: _descriptionController.text.trim(),
       date: _selectedDate,
@@ -952,26 +1051,47 @@ class _ItineraryFormBottomSheetState extends State<_ItineraryFormBottomSheet> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(isEdit ? 'Edit Aktivitas' : 'Tambah Aktivitas', style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-                IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close_outlined)),
+                Text(
+                  isEdit ? 'Edit Aktivitas' : 'Tambah Aktivitas',
+                  style: textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                IconButton(
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(Icons.close_outlined),
+                ),
               ],
             ),
             const SizedBox(height: 16),
             TextFormField(
               controller: _titleController,
-              decoration: const InputDecoration(labelText: 'Judul *', prefixIcon: Icon(Icons.title_outlined), hintText: 'Contoh: Kunjungi Candi Borobudur'),
-              validator: (v) => v?.trim().isEmpty == true ? 'Judul tidak boleh kosong' : null,
+              decoration: const InputDecoration(
+                labelText: 'Judul *',
+                prefixIcon: Icon(Icons.title_outlined),
+                hintText: 'Contoh: Kunjungi Candi Borobudur',
+              ),
+              validator: (v) =>
+                  v?.trim().isEmpty == true ? 'Judul tidak boleh kosong' : null,
             ),
             const SizedBox(height: 16),
             TextFormField(
               controller: _descriptionController,
-              decoration: const InputDecoration(labelText: 'Deskripsi', prefixIcon: Icon(Icons.description_outlined), hintText: 'Detail aktivitas...'),
+              decoration: const InputDecoration(
+                labelText: 'Deskripsi',
+                prefixIcon: Icon(Icons.description_outlined),
+                hintText: 'Detail aktivitas...',
+              ),
               maxLines: 2,
             ),
             const SizedBox(height: 16),
             TextFormField(
               controller: _locationController,
-              decoration: const InputDecoration(labelText: 'Lokasi', prefixIcon: Icon(Icons.location_on_outlined), hintText: 'Contoh: Borobudur, Magelang'),
+              decoration: const InputDecoration(
+                labelText: 'Lokasi',
+                prefixIcon: Icon(Icons.location_on_outlined),
+                hintText: 'Contoh: Borobudur, Magelang',
+              ),
             ),
             const SizedBox(height: 16),
             Row(
@@ -980,7 +1100,10 @@ class _ItineraryFormBottomSheetState extends State<_ItineraryFormBottomSheet> {
                   child: InkWell(
                     onTap: _pickTime,
                     child: InputDecorator(
-                      decoration: const InputDecoration(labelText: 'Waktu *', prefixIcon: Icon(Icons.access_time_outlined)),
+                      decoration: const InputDecoration(
+                        labelText: 'Waktu *',
+                        prefixIcon: Icon(Icons.access_time_outlined),
+                      ),
                       child: Text(_timeController.text),
                     ),
                   ),
@@ -989,20 +1112,49 @@ class _ItineraryFormBottomSheetState extends State<_ItineraryFormBottomSheet> {
             ),
             const SizedBox(height: 16),
             DropdownButtonFormField<TripItemType>(
-              value: _selectedType,
-              decoration: const InputDecoration(labelText: 'Tipe *', prefixIcon: Icon(Icons.category_outlined)),
-              items: TripItemType.values.map((type) => DropdownMenuItem(
-                value: type,
-                child: Row(children: [Icon(type.icon, size: 18, color: type.color), const SizedBox(width: 8), Text(type.label)]),
-              )).toList(),
+              initialValue: _selectedType,
+              decoration: const InputDecoration(
+                labelText: 'Tipe *',
+                prefixIcon: Icon(Icons.category_outlined),
+              ),
+              items: TripItemType.values
+                  .map(
+                    (type) => DropdownMenuItem(
+                      value: type,
+                      child: Row(
+                        children: [
+                          Icon(type.icon, size: 18, color: type.color),
+                          const SizedBox(width: 8),
+                          Text(type.label),
+                        ],
+                      ),
+                    ),
+                  )
+                  .toList(),
               onChanged: (v) => setState(() => _selectedType = v!),
             ),
             const SizedBox(height: 24),
             Row(
               children: [
-                Expanded(child: OutlinedButton(onPressed: () => Navigator.pop(context), style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)), child: const Text('Batal'))),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.pop(context),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                    ),
+                    child: const Text('Batal'),
+                  ),
+                ),
                 const SizedBox(width: 12),
-                Expanded(child: FilledButton(onPressed: _save, style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)), child: Text(isEdit ? 'Simpan' : 'Tambah'))),
+                Expanded(
+                  child: FilledButton(
+                    onPressed: _save,
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                    ),
+                    child: Text(isEdit ? 'Simpan' : 'Tambah'),
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 16),

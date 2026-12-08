@@ -11,10 +11,7 @@ import '../../utils/responsive.dart';
 class DestinationDetailPage extends StatefulWidget {
   final Destination destination;
 
-  const DestinationDetailPage({
-    super.key,
-    required this.destination,
-  });
+  const DestinationDetailPage({super.key, required this.destination});
 
   @override
   State<DestinationDetailPage> createState() => _DestinationDetailPageState();
@@ -49,7 +46,10 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
+                icon: const Icon(
+                  Icons.arrow_back_ios_new_rounded,
+                  color: Colors.white,
+                ),
                 onPressed: () => Navigator.pop(context),
               ),
             ),
@@ -128,7 +128,10 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
                         Row(
                           children: [
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 6,
+                              ),
                               decoration: BoxDecoration(
                                 color: Colors.amber,
                                 borderRadius: BorderRadius.circular(12),
@@ -136,7 +139,11 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  const Icon(Icons.star_rounded, color: Colors.white, size: 16),
+                                  const Icon(
+                                    Icons.star_rounded,
+                                    color: Colors.white,
+                                    size: 16,
+                                  ),
                                   const SizedBox(width: 4),
                                   Text(
                                     dest.rating.toStringAsFixed(1),
@@ -151,7 +158,9 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
                             const SizedBox(width: 8),
                             Text(
                               '(${dest.reviewCount} ulasan)',
-                              style: textTheme.bodyMedium?.copyWith(color: Colors.white),
+                              style: textTheme.bodyMedium?.copyWith(
+                                color: Colors.white,
+                              ),
                             ),
                             const Spacer(),
                             // Tags
@@ -159,7 +168,10 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
                               spacing: 6,
                               children: dest.tags.take(3).map((tag) {
                                 return Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 4,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: Colors.white.withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(20),
@@ -202,12 +214,18 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      Icon(Icons.location_on_outlined, size: 20, color: colorScheme.primary),
+                      Icon(
+                        Icons.location_on_outlined,
+                        size: 20,
+                        color: colorScheme.primary,
+                      ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           dest.location,
-                          style: textTheme.bodyLarge?.copyWith(color: colorScheme.onSurfaceVariant),
+                          style: textTheme.bodyLarge?.copyWith(
+                            color: colorScheme.onSurfaceVariant,
+                          ),
                         ),
                       ),
                     ],
@@ -217,7 +235,11 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
                   Row(
                     children: [
                       if (dest.price > 0) ...[
-                        Icon(Icons.attach_money_outlined, size: 18, color: colorScheme.onSurfaceVariant),
+                        Icon(
+                          Icons.attach_money_outlined,
+                          size: 18,
+                          color: colorScheme.onSurfaceVariant,
+                        ),
                         const SizedBox(width: 4),
                         Text(
                           formatRupiah(dest.price),
@@ -228,11 +250,17 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
                         ),
                         const SizedBox(width: 16),
                       ],
-                      Icon(Icons.access_time_outlined, size: 18, color: colorScheme.onSurfaceVariant),
+                      Icon(
+                        Icons.access_time_outlined,
+                        size: 18,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         dest.openHours,
-                        style: textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant),
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ],
                   ),
@@ -260,8 +288,14 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
                   ),
                   if (dest.description.length > 200)
                     TextButton(
-                      onPressed: () => setState(() => _showFullDescription = !_showFullDescription),
-                      child: Text(_showFullDescription ? 'Tampilkan Lebih Sedikit' : 'Baca Selengkapnya'),
+                      onPressed: () => setState(
+                        () => _showFullDescription = !_showFullDescription,
+                      ),
+                      child: Text(
+                        _showFullDescription
+                            ? 'Tampilkan Lebih Sedikit'
+                            : 'Baca Selengkapnya',
+                      ),
                     ),
 
                   const SizedBox(height: 24),
@@ -283,11 +317,14 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
                       return Chip(
                         label: Text(tag),
                         avatar: Icon(_getTagIcon(tag), size: 16),
-                        backgroundColor: colorScheme.secondaryContainer.withValues(alpha: 0.5),
+                        backgroundColor: colorScheme.secondaryContainer
+                            .withValues(alpha: 0.5),
                         labelStyle: textTheme.labelMedium?.copyWith(
                           color: colorScheme.onSecondaryContainer,
                         ),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                        ),
                       );
                     }).toList(),
                   ),
@@ -319,9 +356,7 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
         padding: EdgeInsets.all(responsive.pagePadding),
         decoration: BoxDecoration(
           color: colorScheme.surface,
-          border: Border(
-            top: BorderSide(color: colorScheme.outlineVariant),
-          ),
+          border: Border(top: BorderSide(color: colorScheme.outlineVariant)),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.05),
@@ -341,7 +376,9 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
                   label: const Text('Navigasi'),
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
                 ),
               ),
@@ -354,7 +391,9 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
                   label: const Text('Tambah ke Trip'),
                   style: FilledButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
                 ),
               ),
@@ -381,17 +420,31 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
     final dest = widget.destination;
 
     final infoItems = [
-      ('Biaya Masuk', dest.price > 0 ? formatRupiah(dest.price) : 'Gratis', Icons.attach_money_outlined),
+      (
+        'Biaya Masuk',
+        dest.price > 0 ? formatRupiah(dest.price) : 'Gratis',
+        Icons.attach_money_outlined,
+      ),
       ('Jam Buka', dest.openHours, Icons.access_time_outlined),
-      ('Rating', '${dest.rating}/5.0 (${dest.reviewCount} review)', Icons.star_outlined),
-      ('Koordinat', '${dest.latitude.toStringAsFixed(4)}, ${dest.longitude.toStringAsFixed(4)}', Icons.gps_fixed_outlined),
+      (
+        'Rating',
+        '${dest.rating}/5.0 (${dest.reviewCount} review)',
+        Icons.star_outlined,
+      ),
+      (
+        'Koordinat',
+        '${dest.latitude.toStringAsFixed(4)}, ${dest.longitude.toStringAsFixed(4)}',
+        Icons.gps_fixed_outlined,
+      ),
     ];
 
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: responsive.isDesktop ? 4 : (responsive.isTablet ? 3 : 2),
+        crossAxisCount: responsive.isDesktop
+            ? 4
+            : (responsive.isTablet ? 3 : 2),
         crossAxisSpacing: 12,
         mainAxisSpacing: 12,
         childAspectRatio: responsive.isDesktop ? 2.2 : 2.5,
@@ -416,7 +469,9 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
                   Expanded(
                     child: Text(
                       label,
-                      style: textTheme.labelMedium?.copyWith(color: colorScheme.onSurfaceVariant),
+                      style: textTheme.labelMedium?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -426,7 +481,9 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
               const SizedBox(height: 4),
               Text(
                 value,
-                style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
+                style: textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w500,
+                ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -449,8 +506,12 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
           children: List.generate(5, (index) {
             return IconButton(
               icon: Icon(
-                index < _userRating ? Icons.star_rounded : Icons.star_border_rounded,
-                color: index < _userRating ? Colors.amber : colorScheme.onSurfaceVariant,
+                index < _userRating
+                    ? Icons.star_rounded
+                    : Icons.star_border_rounded,
+                color: index < _userRating
+                    ? Colors.amber
+                    : colorScheme.onSurfaceVariant,
                 size: 36,
               ),
               onPressed: () => setState(() => _userRating = index + 1.0),
@@ -498,7 +559,8 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
                 Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => DestinationDetailPage(destination: dest),
+                    builder: (context) =>
+                        DestinationDetailPage(destination: dest),
                   ),
                 );
               },
@@ -541,9 +603,9 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
   }
 
   void _openMaps() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Membuka Google Maps...')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('Membuka Google Maps...')));
   }
 
   void _addToTrip() {
@@ -561,7 +623,9 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
             children: [
               Text(
                 'Tambah ke Trip',
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 16),
               ListTile(
@@ -570,7 +634,9 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
                 onTap: () {
                   Navigator.pop(context);
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Fitur buat trip baru coming soon!')),
+                    const SnackBar(
+                      content: Text('Fitur buat trip baru coming soon!'),
+                    ),
                   );
                 },
               ),
@@ -586,7 +652,7 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
                     );
                   },
                 );
-              }).toList(),
+              }),
             ],
           ),
         );
@@ -596,7 +662,9 @@ class _DestinationDetailPageState extends State<DestinationDetailPage> {
 
   void _submitRating() {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Rating $_userRating bintang dikirim! Terima kasih.')),
+      SnackBar(
+        content: Text('Rating $_userRating bintang dikirim! Terima kasih.'),
+      ),
     );
   }
 }

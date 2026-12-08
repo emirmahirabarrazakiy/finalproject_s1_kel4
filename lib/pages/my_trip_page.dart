@@ -73,7 +73,9 @@ class _MyTripPageState extends State<MyTripPage> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Hapus Trip'),
-        content: const Text('Apakah Anda yakin ingin menghapus trip ini? Tindakan ini tidak dapat dibatalkan.'),
+        content: const Text(
+          'Apakah Anda yakin ingin menghapus trip ini? Tindakan ini tidak dapat dibatalkan.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -83,11 +85,13 @@ class _MyTripPageState extends State<MyTripPage> {
             onPressed: () {
               setState(() => _trips.removeWhere((t) => t.id == tripId));
               Navigator.pop(context);
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Trip dihapus')),
-              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(const SnackBar(content: Text('Trip dihapus')));
             },
-            style: FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+            ),
             child: const Text('Hapus'),
           ),
         ],
@@ -187,7 +191,9 @@ class _MyTripPageState extends State<MyTripPage> {
             const SizedBox(height: 12),
             Text(
               'Mulai rencanakan liburan impianmu\ndengan membuat trip pertama!',
-              style: textTheme.bodyLarge?.copyWith(color: colorScheme.onSurfaceVariant),
+              style: textTheme.bodyLarge?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 32),
@@ -196,7 +202,10 @@ class _MyTripPageState extends State<MyTripPage> {
               icon: const Icon(Icons.add_outlined),
               label: const Text('Buat Trip Pertama'),
               style: FilledButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 32,
+                  vertical: 16,
+                ),
               ),
             ),
           ],
@@ -224,7 +233,9 @@ class _MyTripPageState extends State<MyTripPage> {
             children: [
               Text(
                 'Filter Trip',
-                style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+                style: textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               const SizedBox(height: 16),
               ...[
@@ -242,7 +253,7 @@ class _MyTripPageState extends State<MyTripPage> {
                   ),
                   onTap: () => Navigator.pop(context),
                 );
-              }).toList(),
+              }),
             ],
           ),
         );
@@ -271,10 +282,7 @@ class _TripFormBottomSheet extends StatefulWidget {
   final Trip? initialTrip;
   final Function(Trip) onSave;
 
-  const _TripFormBottomSheet({
-    this.initialTrip,
-    required this.onSave,
-  });
+  const _TripFormBottomSheet({this.initialTrip, required this.onSave});
 
   @override
   State<_TripFormBottomSheet> createState() => _TripFormBottomSheetState();
@@ -292,7 +300,9 @@ class _TripFormBottomSheetState extends State<_TripFormBottomSheet> {
     super.initState();
     final trip = widget.initialTrip;
     _titleController = TextEditingController(text: trip?.title ?? '');
-    _destinationController = TextEditingController(text: trip?.destination ?? '');
+    _destinationController = TextEditingController(
+      text: trip?.destination ?? '',
+    );
     _startDate = trip?.startDate ?? DateTime.now().add(const Duration(days: 7));
     _endDate = trip?.endDate ?? DateTime.now().add(const Duration(days: 10));
   }
@@ -330,7 +340,9 @@ class _TripFormBottomSheetState extends State<_TripFormBottomSheet> {
     if (!_formKey.currentState!.validate()) return;
 
     final trip = Trip(
-      id: widget.initialTrip?.id ?? 'trip_${DateTime.now().millisecondsSinceEpoch}',
+      id:
+          widget.initialTrip?.id ??
+          'trip_${DateTime.now().millisecondsSinceEpoch}',
       title: _titleController.text.trim(),
       destination: _destinationController.text.trim(),
       startDate: _startDate,
@@ -368,7 +380,9 @@ class _TripFormBottomSheetState extends State<_TripFormBottomSheet> {
               children: [
                 Text(
                   isEdit ? 'Edit Trip' : 'Trip Baru',
-                  style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+                  style: textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 IconButton(
                   onPressed: () => Navigator.pop(context),
@@ -386,7 +400,8 @@ class _TripFormBottomSheetState extends State<_TripFormBottomSheet> {
                 hintText: 'Contoh: Liburan Bali 4 Hari 3 Malam',
                 prefixIcon: Icon(Icons.title_outlined),
               ),
-              validator: (v) => v?.trim().isEmpty == true ? 'Judul tidak boleh kosong' : null,
+              validator: (v) =>
+                  v?.trim().isEmpty == true ? 'Judul tidak boleh kosong' : null,
             ),
             const SizedBox(height: 16),
 
@@ -398,7 +413,9 @@ class _TripFormBottomSheetState extends State<_TripFormBottomSheet> {
                 hintText: 'Contoh: Bali, Indonesia',
                 prefixIcon: Icon(Icons.location_on_outlined),
               ),
-              validator: (v) => v?.trim().isEmpty == true ? 'Destinasi tidak boleh kosong' : null,
+              validator: (v) => v?.trim().isEmpty == true
+                  ? 'Destinasi tidak boleh kosong'
+                  : null,
             ),
             const SizedBox(height: 16),
 

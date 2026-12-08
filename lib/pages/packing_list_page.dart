@@ -12,11 +12,7 @@ class PackingListPage extends StatefulWidget {
   final String? tripId;
   final String? tripTitle;
 
-  const PackingListPage({
-    super.key,
-    this.tripId,
-    this.tripTitle,
-  });
+  const PackingListPage({super.key, this.tripId, this.tripTitle});
 
   @override
   State<PackingListPage> createState() => _PackingListPageState();
@@ -46,10 +42,13 @@ class _PackingListPageState extends State<PackingListPage> {
   // Filter items
   List<PackingItem> get _filteredItems {
     return _items.where((item) {
-      final matchesSearch = item.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+      final matchesSearch =
+          item.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
           item.category.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-          (item.notes?.toLowerCase().contains(_searchQuery.toLowerCase()) ?? false);
-      final matchesCategory = _filterCategory == 'Semua' || item.category == _filterCategory;
+          (item.notes?.toLowerCase().contains(_searchQuery.toLowerCase()) ??
+              false);
+      final matchesCategory =
+          _filterCategory == 'Semua' || item.category == _filterCategory;
       final matchesChecked = !_showCheckedOnly || item.isChecked;
       return matchesSearch && matchesCategory && matchesChecked;
     }).toList();
@@ -137,13 +136,18 @@ class _PackingListPageState extends State<PackingListPage> {
         title: const Text('Hapus Item'),
         content: Text('Hapus "${item.name}" dari packing list?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Batal')),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Batal'),
+          ),
           FilledButton(
             onPressed: () {
               setState(() => _items.removeWhere((i) => i.id == item.id));
               Navigator.pop(context);
             },
-            style: FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+            ),
             child: const Text('Hapus'),
           ),
         ],
@@ -162,7 +166,10 @@ class _PackingListPageState extends State<PackingListPage> {
         title: const Text('Hapus Item Tercentang'),
         content: Text('Hapus $checkedCount item yang sudah dicentang?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Batal')),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Batal'),
+          ),
           FilledButton(
             onPressed: () {
               setState(() => _items.removeWhere((i) => i.isChecked));
@@ -171,7 +178,9 @@ class _PackingListPageState extends State<PackingListPage> {
                 SnackBar(content: Text('$checkedCount item dihapus')),
               );
             },
-            style: FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+            ),
             child: const Text('Hapus'),
           ),
         ],
@@ -187,7 +196,10 @@ class _PackingListPageState extends State<PackingListPage> {
         title: const Text('Reset Checklist'),
         content: const Text('Batalkan centang semua item?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Batal')),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Batal'),
+          ),
           FilledButton(
             onPressed: () {
               setState(() {
@@ -220,7 +232,9 @@ class _PackingListPageState extends State<PackingListPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          widget.tripTitle != null ? 'Packing: ${widget.tripTitle}' : 'Packing List',
+          widget.tripTitle != null
+              ? 'Packing: ${widget.tripTitle}'
+              : 'Packing List',
           style: textTheme.headlineMedium?.copyWith(
             fontWeight: FontWeight.w800,
             color: colorScheme.onSurface,
@@ -235,7 +249,10 @@ class _PackingListPageState extends State<PackingListPage> {
             padding: const EdgeInsets.only(right: 16),
             child: Center(
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: colorScheme.primaryContainer,
                   borderRadius: BorderRadius.circular(20),
@@ -276,7 +293,9 @@ class _PackingListPageState extends State<PackingListPage> {
                   children: [
                     Text(
                       'Progress Packing',
-                      style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                      style: textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     Text(
                       '${(progress * 100).round()}%',
@@ -293,7 +312,9 @@ class _PackingListPageState extends State<PackingListPage> {
                   minHeight: 10,
                   borderRadius: BorderRadius.circular(5),
                   backgroundColor: colorScheme.surfaceContainerHighest,
-                  valueColor: AlwaysStoppedAnimation<Color>(colorScheme.primary),
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    colorScheme.primary,
+                  ),
                 ),
               ],
             ),
@@ -320,12 +341,17 @@ class _PackingListPageState extends State<PackingListPage> {
                           )
                         : null,
                     filled: true,
-                    fillColor: colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+                    fillColor: colorScheme.surfaceContainerHighest.withValues(
+                      alpha: 0.5,
+                    ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
                       borderSide: BorderSide.none,
                     ),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
                   ),
                   onChanged: (value) => setState(() => _searchQuery = value),
                 ),
@@ -338,8 +364,18 @@ class _PackingListPageState extends State<PackingListPage> {
                         scrollDirection: Axis.horizontal,
                         child: Row(
                           children: [
-                            _buildFilterChip('Semua', _filterCategory == 'Semua', () => setState(() => _filterCategory = 'Semua')),
-                            ...PackingCategory.categories.map((cat) => _buildFilterChip(cat, _filterCategory == cat, () => setState(() => _filterCategory = cat))),
+                            _buildFilterChip(
+                              'Semua',
+                              _filterCategory == 'Semua',
+                              () => setState(() => _filterCategory = 'Semua'),
+                            ),
+                            ...PackingCategory.categories.map(
+                              (cat) => _buildFilterChip(
+                                cat,
+                                _filterCategory == cat,
+                                () => setState(() => _filterCategory = cat),
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -352,8 +388,12 @@ class _PackingListPageState extends State<PackingListPage> {
                       onSelected: (v) => setState(() => _showCheckedOnly = v),
                       selectedColor: colorScheme.primaryContainer,
                       labelStyle: textTheme.labelSmall?.copyWith(
-                        color: _showCheckedOnly ? colorScheme.onPrimaryContainer : colorScheme.onSurfaceVariant,
-                        fontWeight: _showCheckedOnly ? FontWeight.w600 : FontWeight.w400,
+                        color: _showCheckedOnly
+                            ? colorScheme.onPrimaryContainer
+                            : colorScheme.onSurfaceVariant,
+                        fontWeight: _showCheckedOnly
+                            ? FontWeight.w600
+                            : FontWeight.w400,
                       ),
                     ),
                   ],
@@ -370,9 +410,13 @@ class _PackingListPageState extends State<PackingListPage> {
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                     itemCount: _groupedItems.length,
                     itemBuilder: (context, categoryIndex) {
-                      final category = _groupedItems.keys.elementAt(categoryIndex);
+                      final category = _groupedItems.keys.elementAt(
+                        categoryIndex,
+                      );
                       final catItems = _groupedItems[category]!;
-                      final catChecked = catItems.where((i) => i.isChecked).length;
+                      final catChecked = catItems
+                          .where((i) => i.isChecked)
+                          .length;
                       final catTotal = catItems.length;
 
                       return Column(
@@ -385,15 +429,20 @@ class _PackingListPageState extends State<PackingListPage> {
                             checkedItems: catChecked,
                             onToggleAll: catTotal > 0 && catChecked != catTotal
                                 ? () => _toggleCategory(category, true)
-                                : (catChecked > 0 ? () => _toggleCategory(category, false) : null),
+                                : (catChecked > 0
+                                      ? () => _toggleCategory(category, false)
+                                      : null),
                           ),
                           // Items
-                          ...catItems.map((item) => PackingItemTile(
-                                item: item,
-                                onChanged: (checked) => _toggleItem(item, checked),
-                                onEdit: () => _editItem(item),
-                                onDelete: () => _deleteItem(item),
-                              )),
+                          ...catItems.map(
+                            (item) => PackingItemTile(
+                              item: item,
+                              onChanged: (checked) =>
+                                  _toggleItem(item, checked),
+                              onEdit: () => _editItem(item),
+                              onDelete: () => _deleteItem(item),
+                            ),
+                          ),
                         ],
                       );
                     },
@@ -451,7 +500,9 @@ class _PackingListPageState extends State<PackingListPage> {
         onSelected: (_) => onTap(),
         selectedColor: colorScheme.primaryContainer,
         labelStyle: textTheme.labelSmall?.copyWith(
-          color: selected ? colorScheme.onPrimaryContainer : colorScheme.onSurfaceVariant,
+          color: selected
+              ? colorScheme.onPrimaryContainer
+              : colorScheme.onSurfaceVariant,
           fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
         ),
         shape: RoundedRectangleBorder(
@@ -460,7 +511,9 @@ class _PackingListPageState extends State<PackingListPage> {
             color: selected ? colorScheme.primary : colorScheme.outlineVariant,
           ),
         ),
-        backgroundColor: colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+        backgroundColor: colorScheme.surfaceContainerHighest.withValues(
+          alpha: 0.5,
+        ),
         showCheckmark: false,
       ),
     );
@@ -498,7 +551,9 @@ class _PackingListPageState extends State<PackingListPage> {
               _searchQuery.isNotEmpty || _filterCategory != 'Semua'
                   ? 'Coba ubah pencarian atau filter'
                   : 'Mulai tambahkan barang bawaan\nuntuk perjalananmu',
-              style: textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant),
+              style: textTheme.bodyMedium?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
@@ -531,16 +586,15 @@ class _PackingItemFormBottomSheet extends StatefulWidget {
   final PackingItem? initialItem;
   final Function(PackingItem) onSave;
 
-  const _PackingItemFormBottomSheet({
-    this.initialItem,
-    required this.onSave,
-  });
+  const _PackingItemFormBottomSheet({this.initialItem, required this.onSave});
 
   @override
-  State<_PackingItemFormBottomSheet> createState() => _PackingItemFormBottomSheetState();
+  State<_PackingItemFormBottomSheet> createState() =>
+      _PackingItemFormBottomSheetState();
 }
 
-class _PackingItemFormBottomSheetState extends State<_PackingItemFormBottomSheet> {
+class _PackingItemFormBottomSheetState
+    extends State<_PackingItemFormBottomSheet> {
   final _formKey = GlobalKey<FormState>();
   late TextEditingController _nameController;
   late TextEditingController _notesController;
@@ -568,11 +622,15 @@ class _PackingItemFormBottomSheetState extends State<_PackingItemFormBottomSheet
     if (!_formKey.currentState!.validate()) return;
 
     final item = PackingItem(
-      id: widget.initialItem?.id ?? 'pi_${DateTime.now().millisecondsSinceEpoch}',
+      id:
+          widget.initialItem?.id ??
+          'pi_${DateTime.now().millisecondsSinceEpoch}',
       name: _nameController.text.trim(),
       category: _selectedCategory,
       quantity: _quantity,
-      notes: _notesController.text.trim().isEmpty ? null : _notesController.text.trim(),
+      notes: _notesController.text.trim().isEmpty
+          ? null
+          : _notesController.text.trim(),
     );
 
     widget.onSave(item);
@@ -602,29 +660,55 @@ class _PackingItemFormBottomSheetState extends State<_PackingItemFormBottomSheet
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(isEdit ? 'Edit Item' : 'Tambah Item', style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-                IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close_outlined)),
+                Text(
+                  isEdit ? 'Edit Item' : 'Tambah Item',
+                  style: textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                IconButton(
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(Icons.close_outlined),
+                ),
               ],
             ),
             const SizedBox(height: 16),
             TextFormField(
               controller: _nameController,
-              decoration: const InputDecoration(labelText: 'Nama Barang *', prefixIcon: Icon(Icons.inventory_2_outlined), hintText: 'Contoh: Kaos, Charger, Paspor'),
-              validator: (v) => v?.trim().isEmpty == true ? 'Nama tidak boleh kosong' : null,
+              decoration: const InputDecoration(
+                labelText: 'Nama Barang *',
+                prefixIcon: Icon(Icons.inventory_2_outlined),
+                hintText: 'Contoh: Kaos, Charger, Paspor',
+              ),
+              validator: (v) =>
+                  v?.trim().isEmpty == true ? 'Nama tidak boleh kosong' : null,
               textCapitalization: TextCapitalization.words,
             ),
             const SizedBox(height: 16),
             DropdownButtonFormField<String>(
-              value: _selectedCategory,
-              decoration: const InputDecoration(labelText: 'Kategori *', prefixIcon: Icon(Icons.category_outlined)),
-              items: PackingCategory.categories.map((cat) => DropdownMenuItem(
-                value: cat,
-                child: Row(children: [
-                  Icon(PackingCategory.getIcon(cat), size: 18, color: PackingCategory.getColor(cat)),
-                  const SizedBox(width: 8),
-                  Text(cat),
-                ]),
-              )).toList(),
+              initialValue: _selectedCategory,
+              decoration: const InputDecoration(
+                labelText: 'Kategori *',
+                prefixIcon: Icon(Icons.category_outlined),
+              ),
+              items: PackingCategory.categories
+                  .map(
+                    (cat) => DropdownMenuItem(
+                      value: cat,
+                      child: Row(
+                        children: [
+                          Icon(
+                            PackingCategory.getIcon(cat),
+                            size: 18,
+                            color: PackingCategory.getColor(cat),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(cat),
+                        ],
+                      ),
+                    ),
+                  )
+                  .toList(),
               onChanged: (v) => setState(() => _selectedCategory = v!),
             ),
             const SizedBox(height: 16),
@@ -633,7 +717,10 @@ class _PackingItemFormBottomSheetState extends State<_PackingItemFormBottomSheet
                 Expanded(
                   child: TextFormField(
                     initialValue: _quantity.toString(),
-                    decoration: const InputDecoration(labelText: 'Jumlah *', prefixIcon: Icon(Icons.numbers_outlined)),
+                    decoration: const InputDecoration(
+                      labelText: 'Jumlah *',
+                      prefixIcon: Icon(Icons.numbers_outlined),
+                    ),
                     keyboardType: TextInputType.number,
                     onChanged: (v) => _quantity = int.tryParse(v) ?? 1,
                     validator: (v) {
@@ -648,16 +735,36 @@ class _PackingItemFormBottomSheetState extends State<_PackingItemFormBottomSheet
             const SizedBox(height: 16),
             TextFormField(
               controller: _notesController,
-              decoration: const InputDecoration(labelText: 'Catatan (opsional)', prefixIcon: Icon(Icons.note_outlined), hintText: 'Contoh: Bahan quick-dry, warna gelap'),
+              decoration: const InputDecoration(
+                labelText: 'Catatan (opsional)',
+                prefixIcon: Icon(Icons.note_outlined),
+                hintText: 'Contoh: Bahan quick-dry, warna gelap',
+              ),
               maxLines: 2,
               textCapitalization: TextCapitalization.sentences,
             ),
             const SizedBox(height: 24),
             Row(
               children: [
-                Expanded(child: OutlinedButton(onPressed: () => Navigator.pop(context), style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)), child: const Text('Batal'))),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.pop(context),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                    ),
+                    child: const Text('Batal'),
+                  ),
+                ),
                 const SizedBox(width: 12),
-                Expanded(child: FilledButton(onPressed: _save, style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)), child: Text(isEdit ? 'Simpan' : 'Tambah'))),
+                Expanded(
+                  child: FilledButton(
+                    onPressed: _save,
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                    ),
+                    child: Text(isEdit ? 'Simpan' : 'Tambah'),
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 16),

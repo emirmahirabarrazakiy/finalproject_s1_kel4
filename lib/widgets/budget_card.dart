@@ -28,7 +28,9 @@ class BudgetItemTile extends StatelessWidget {
       color: colorScheme.surfaceContainerLowest,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: colorScheme.outlineVariant.withValues(alpha: 0.5)),
+        side: BorderSide(
+          color: colorScheme.outlineVariant.withValues(alpha: 0.5),
+        ),
       ),
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -51,7 +53,10 @@ class BudgetItemTile extends StatelessWidget {
             Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 2,
+                  ),
                   decoration: BoxDecoration(
                     color: catColor.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(8),
@@ -95,7 +100,9 @@ class BudgetItemTile extends StatelessWidget {
             ),
             Text(
               formatDateIndonesia(item.date),
-              style: textTheme.labelSmall?.copyWith(color: colorScheme.onSurfaceVariant),
+              style: textTheme.labelSmall?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
             ),
           ],
         ),
@@ -111,11 +118,7 @@ class BudgetFormDialog extends StatefulWidget {
   final BudgetItem? initialItem;
   final Function(BudgetItem) onSave;
 
-  const BudgetFormDialog({
-    super.key,
-    this.initialItem,
-    required this.onSave,
-  });
+  const BudgetFormDialog({super.key, this.initialItem, required this.onSave});
 
   @override
   State<BudgetFormDialog> createState() => _BudgetFormDialogState();
@@ -135,7 +138,9 @@ class _BudgetFormDialogState extends State<BudgetFormDialog> {
     super.initState();
     final item = widget.initialItem;
     _nameController = TextEditingController(text: item?.name ?? '');
-    _amountController = TextEditingController(text: item?.amount.toStringAsFixed(0) ?? '');
+    _amountController = TextEditingController(
+      text: item?.amount.toStringAsFixed(0) ?? '',
+    );
     _notesController = TextEditingController(text: item?.notes ?? '');
     _selectedCategory = item?.category ?? BudgetCategory.other;
     _selectedDate = item?.date ?? DateTime.now();
@@ -180,11 +185,15 @@ class _BudgetFormDialogState extends State<BudgetFormDialog> {
     await Future.delayed(const Duration(milliseconds: 300));
 
     final item = BudgetItem(
-      id: widget.initialItem?.id ?? 'bi_${DateTime.now().millisecondsSinceEpoch}',
+      id:
+          widget.initialItem?.id ??
+          'bi_${DateTime.now().millisecondsSinceEpoch}',
       name: _nameController.text.trim(),
       category: _selectedCategory,
       amount: double.tryParse(_amountController.text) ?? 0,
-      notes: _notesController.text.trim().isEmpty ? null : _notesController.text.trim(),
+      notes: _notesController.text.trim().isEmpty
+          ? null
+          : _notesController.text.trim(),
       date: _selectedDate,
     );
 
@@ -230,7 +239,7 @@ class _BudgetFormDialogState extends State<BudgetFormDialog> {
 
                 // Kategori
                 DropdownButtonFormField<BudgetCategory>(
-                  value: _selectedCategory,
+                  initialValue: _selectedCategory,
                   decoration: const InputDecoration(
                     labelText: 'Kategori *',
                     prefixIcon: Icon(Icons.category_outlined),
@@ -248,7 +257,8 @@ class _BudgetFormDialogState extends State<BudgetFormDialog> {
                     );
                   }).toList(),
                   onChanged: (value) {
-                    if (value != null) setState(() => _selectedCategory = value);
+                    if (value != null)
+                      setState(() => _selectedCategory = value);
                   },
                 ),
                 const SizedBox(height: 16),
@@ -334,9 +344,7 @@ Future<void> showBudgetFormDialog(
 }) {
   return showDialog(
     context: context,
-    builder: (context) => BudgetFormDialog(
-      initialItem: initialItem,
-      onSave: onSave,
-    ),
+    builder: (context) =>
+        BudgetFormDialog(initialItem: initialItem, onSave: onSave),
   );
 }
